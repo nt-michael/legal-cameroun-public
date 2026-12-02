@@ -25,6 +25,20 @@ export async function getEventHeader() {
   };
 }
 
+// Calendly rejects a booking whose location kind is not configured on the event type.
+// Reuse the event type's own first location, so a change in Calendly needs no code change.
+async function getEventLocation(
+  eventUri: string,
+  headers: Record<string, string>
+): Promise<{ kind: string; location?: string } | undefined> {
+  const response = await fetch(eventUri, { headers });
+  if (!response.ok) throw new Error(`Calendly: cannot read event type (${response.status})`);
+  const body = await response.json();
+  const first = body.resource?.locations?.[0];
+  if (!first?.kind) return undefined;
+  return first.location ? { kind: first.kind, location: first.location } : { kind: first.kind };
+}
+
 export async function createInvitee(data: {
   email: string;
   name: string;
@@ -47,8 +61,9 @@ export async function createInvitee(data: {
   }));
 
   const headers = await getEventHeader();
+  const location = await getEventLocation(eventUri, headers);
 
-  /* 
+  /*
    * Updated to match user-provided API structure: POST /invitees
    * URL: https://api.calendly.com/invitees
    * Body: { event_type, start_time, invitee: { name, email, ... }, ... }
@@ -67,7 +82,7 @@ export async function createInvitee(data: {
         timezone: data.timezone || 'Africa/Douala',
       },
       questions_and_answers: customQuestions,
-      location: { kind: 'google_conference' }
+      ...(location && { location }),
     }),
   });
   console.log("Response: ", response);
