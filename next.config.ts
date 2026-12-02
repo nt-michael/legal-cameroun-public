@@ -75,7 +75,8 @@ const OLD_PAGES: Record<string, string> = {
   '/presentation-societe-etablissement': '/fiches-pratiques/presentation-societe-etablissement',
   '/news': '/actualite',
   '/contact-us': '/contact',
-  // Old address of an article whose slug changed since.
+  // Old address of an article that is now unpublished (a draft in WordPress). It points to
+  // the published article on the same subject. Update this rule if the draft is published again.
   '/obligations-fiscales-et-sociales-des-entreprises-au-cameroun-guide-complet-2024':
     '/actualite/les-obligations-sociales-et-fiscales-des-entreprises-au-cameroun',
 };
