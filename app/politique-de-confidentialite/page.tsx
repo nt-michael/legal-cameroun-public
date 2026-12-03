@@ -21,7 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
         title: 'Politique de Confidentialité | Legal Cameroun',
         description: 'Comment Legal Cameroun protège vos données personnelles.',
       },
-      robots: 'noindex,follow',
     },
     en: {
       title: 'Privacy Policy | Legal Cameroun',
@@ -37,7 +36,6 @@ export async function generateMetadata(): Promise<Metadata> {
         title: 'Privacy Policy | Legal Cameroun',
         description: 'How Legal Cameroun protects your personal data.',
       },
-      robots: 'noindex,follow',
     },
   });
 }

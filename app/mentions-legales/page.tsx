@@ -21,7 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
         title: 'Mentions Légales | Legal Cameroun',
         description: 'Mentions légales du site Legal Cameroun.',
       },
-      robots: 'noindex,follow',
     },
     en: {
       title: 'Legal Notice | Legal Cameroun',
@@ -37,7 +36,6 @@ export async function generateMetadata(): Promise<Metadata> {
         title: 'Legal Notice | Legal Cameroun',
         description: 'Legal notice for the Legal Cameroun website.',
       },
-      robots: 'noindex,follow',
     },
   });
 }
