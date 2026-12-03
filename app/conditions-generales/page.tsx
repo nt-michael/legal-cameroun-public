@@ -21,7 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
         title: "Conditions Générales d'Utilisation | Legal Cameroun",
         description: "Conditions générales d'utilisation des services Legal Cameroun.",
       },
-      robots: 'noindex,follow',
     },
     en: {
       title: 'Terms of Use | Legal Cameroun',
@@ -37,7 +36,6 @@ export async function generateMetadata(): Promise<Metadata> {
         title: 'Terms of Use | Legal Cameroun',
         description: 'Terms of use of Legal Cameroun services.',
       },
-      robots: 'noindex,follow',
     },
   });
 }

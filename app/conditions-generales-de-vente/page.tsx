@@ -21,7 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
         title: 'Conditions Générales de Vente | Legal Cameroun',
         description: 'Conditions générales de vente des prestations Legal Cameroun.',
       },
-      robots: 'noindex,follow',
     },
     en: {
       title: 'Terms of Sale | Legal Cameroun',
@@ -37,7 +36,6 @@ export async function generateMetadata(): Promise<Metadata> {
         title: 'Terms of Sale | Legal Cameroun',
         description: 'Terms of sale of Legal Cameroun services.',
       },
-      robots: 'noindex,follow',
     },
   });
 }
