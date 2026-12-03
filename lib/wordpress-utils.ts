@@ -127,6 +127,17 @@ export function authorRole(description: string | undefined, locale: 'fr' | 'en')
   return (locale === 'en' && en ? en : fr) || undefined;
 }
 
+// Articles are written in the WordPress back office, served at live.legalcameroun.com. Links
+// copied from there sent readers to the back office instead of the public site. Page links become
+// site-relative paths. Files under /wp-* (images, PDFs) only exist on the WordPress host and stay.
+const BACK_OFFICE_LINK = /href=(["'])(?:https?:)?\/\/live\.legalcameroun\.com(\/[^"']*)?\1/gi;
+
+export function rewriteBackOfficeLinks(html: string): string {
+  return html.replace(BACK_OFFICE_LINK, (match, quote: string, path: string = '/') =>
+    path.startsWith('/wp-') ? match : `href=${quote}${path}${quote}`
+  );
+}
+
 // Transform WordPress post to app format
 export function transformPost(wpPost: WPPost, locale: 'fr' | 'en' = 'fr'): BlogPost {
   const featuredMedia = wpPost._embedded?.['wp:featuredmedia']?.[0];
@@ -147,7 +158,7 @@ export function transformPost(wpPost: WPPost, locale: 'fr' | 'en' = 'fr'): BlogP
     slug: wpPost.slug,
     title: decodeHtmlEntities((locale === 'en' && titleEn) ? titleEn : wpPost.title.rendered),
     excerpt: decodeHtmlEntities(stripHtml((locale === 'en' && excerptEn) ? excerptEn : wpPost.excerpt.rendered)),
-    content: (locale === 'en' && contentEn) ? contentEn : wpPost.content.rendered,
+    content: rewriteBackOfficeLinks((locale === 'en' && contentEn) ? contentEn : wpPost.content.rendered),
     date: wpPost.date,
     dateFormatted: formatDate(wpPost.date, locale),
     modified: wpPost.modified,
