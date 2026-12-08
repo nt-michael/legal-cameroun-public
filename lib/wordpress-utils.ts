@@ -226,7 +226,7 @@ export function processPdfLinks(html: string): string {
 
       const fileName = linkText || url.split('/').pop() || 'Document PDF';
       return `
-        <div class="pdf-viewer-container my-6 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+        <div class="pdf-viewer-container not-prose my-6 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
           <object data="${url}" type="application/pdf" width="100%" height="600" class="w-full">
             <p class="p-4 text-gray-600 dark:text-gray-400">
               Votre navigateur ne supporte pas l&apos;affichage PDF.
