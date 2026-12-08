@@ -89,6 +89,10 @@ function withEnglish(source: string, destination: string) {
   ];
 }
 
+// The local WordPress (the "Local" app) only exists on a developer's machine. Its images are
+// allowed in development only, so the production configuration stays exactly as it was.
+const isDevelopment = process.env.NODE_ENV === 'development';
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
@@ -97,6 +101,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Next.js refuses to load images from a local address unless told otherwise.
+    dangerouslyAllowLocalIP: isDevelopment,
     remotePatterns: [
       {
         protocol: 'https',
@@ -118,6 +124,9 @@ const nextConfig: NextConfig = {
         hostname: 'staging.legalcameroun.com',
         pathname: '/wp-content/uploads/**',
       },
+      ...(isDevelopment
+        ? [{ protocol: 'https' as const, hostname: 'legalcameroun.local', pathname: '/wp-content/uploads/**' }]
+        : []),
       {
         protocol: 'https',
         hostname: 'secure.gravatar.com',
