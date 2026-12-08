@@ -132,10 +132,16 @@ export function authorRole(description: string | undefined, locale: 'fr' | 'en')
 // site-relative paths. Files under /wp-* (images, PDFs) only exist on the WordPress host and stay.
 const BACK_OFFICE_LINK = /href=(["'])(?:https?:)?\/\/live\.legalcameroun\.com(\/[^"']*)?\1/gi;
 
+// Those files must be called over https. A browser can block a file that an https page loads
+// over http ("mixed content"), the embedded PDF viewer first of all.
+const BACK_OFFICE_FILE_OVER_HTTP = /http:\/\/live\.legalcameroun\.com\/wp-/gi;
+
 export function rewriteBackOfficeLinks(html: string): string {
-  return html.replace(BACK_OFFICE_LINK, (match, quote: string, path: string = '/') =>
-    path.startsWith('/wp-') ? match : `href=${quote}${path}${quote}`
-  );
+  return html
+    .replace(BACK_OFFICE_LINK, (match, quote: string, path: string = '/') =>
+      path.startsWith('/wp-') ? match : `href=${quote}${path}${quote}`
+    )
+    .replace(BACK_OFFICE_FILE_OVER_HTTP, 'https://live.legalcameroun.com/wp-');
 }
 
 // Transform WordPress post to app format
