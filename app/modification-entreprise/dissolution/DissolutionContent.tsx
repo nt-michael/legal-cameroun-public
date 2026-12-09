@@ -5,6 +5,7 @@ import GestionPricingCards from '@/components/modification/GestionPricingCards';
 import GestionDocumentsChecklist from '@/components/modification/GestionDocumentsChecklist';
 import FAQSection from '@/components/creation/FAQSection';
 import { dissolutionData, gestionCtaData } from '@/lib/modification-data';
+import { dissolutionFaq } from '@/lib/faq/dissolution';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getText } from '@/lib/translations';
 
@@ -27,7 +28,7 @@ const pageText = {
 
 export default function DissolutionContent() {
   const { language } = useLanguage();
-  const { hero, whyDissolve, processPhases, liquidatorRole, employeeObligations, documents, pricingTiers, faq } = dissolutionData;
+  const { hero, whyDissolve, processPhases, liquidatorRole, employeeObligations, documents, pricingTiers } = dissolutionData;
 
   return (
     <main className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -238,7 +239,7 @@ export default function DissolutionContent() {
 
       {/* FAQ */}
       <FAQSection
-        items={faq}
+        items={dissolutionFaq}
         title={pageText.faqTitle}
         subtitle={pageText.faqSubtitle}
       />

@@ -14,9 +14,9 @@ import {
   hubProcessSteps,
   hubPricingTiers,
   hubDocuments,
-  hubFAQ,
   gestionCtaData,
 } from '@/lib/modification-data';
+import { modificationEntrepriseFaq } from '@/lib/faq/modification-entreprise';
 
 const reasonIcons: Record<string, React.ReactNode> = {
   location: (
@@ -213,7 +213,7 @@ export default function GestionPageContent() {
 
       {/* FAQ */}
       <FAQSection
-        items={hubFAQ}
+        items={modificationEntrepriseFaq}
         title={{ fr: 'Questions Fr\u00e9quentes', en: 'Frequently Asked Questions' }}
         subtitle={{ fr: 'Tout ce que vous devez savoir sur la modification des statuts', en: 'Everything you need to know about statute modifications' }}
       />

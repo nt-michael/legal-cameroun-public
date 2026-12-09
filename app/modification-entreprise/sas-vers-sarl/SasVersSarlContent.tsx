@@ -7,6 +7,7 @@ import GestionPricingCards from '@/components/modification/GestionPricingCards';
 import GestionDocumentsChecklist from '@/components/modification/GestionDocumentsChecklist';
 import FAQSection from '@/components/creation/FAQSection';
 import { sasVersSarlData, gestionCtaData } from '@/lib/modification-data';
+import { sasVersSarlFaq } from '@/lib/faq/sas-vers-sarl';
 
 const pageText = {
   breadcrumbHome: { fr: 'Accueil', en: 'Home' },
@@ -54,7 +55,7 @@ const advantageIcons: Record<string, React.ReactNode> = {
 
 export default function SasVersSarlContent() {
   const { language } = useLanguage();
-  const { hero, advantages, processSteps, documents, pricingTiers, faq } = sasVersSarlData;
+  const { hero, advantages, processSteps, documents, pricingTiers } = sasVersSarlData;
 
   return (
     <main className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -194,7 +195,7 @@ export default function SasVersSarlContent() {
 
       {/* FAQ */}
       <FAQSection
-        items={faq}
+        items={sasVersSarlFaq}
         title={pageText.faqTitle}
         subtitle={pageText.faqSubtitle}
       />
