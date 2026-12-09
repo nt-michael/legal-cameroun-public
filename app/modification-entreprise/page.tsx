@@ -1,5 +1,8 @@
 import { Metadata } from 'next';
 import GestionPageContent from './GestionPageContent';
+import FaqJsonLd from '@/components/seo/FaqJsonLd';
+import { modificationEntrepriseFaq } from '@/lib/faq/modification-entreprise';
+import { getRequestLanguage } from '@/lib/lang';
 import { createPageMetadata } from '@/lib/seo-utils';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +42,13 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function GestionEntreprisePage() {
-  return <GestionPageContent />;
+export default async function GestionEntreprisePage() {
+  const lang = await getRequestLanguage();
+
+  return (
+    <>
+      <FaqJsonLd items={modificationEntrepriseFaq} lang={lang} />
+      <GestionPageContent />
+    </>
+  );
 }

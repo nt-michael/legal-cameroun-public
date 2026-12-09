@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useInView } from 'react-intersection-observer';
 import { FAQItem } from '@/lib/creation-data';
+import { keepPunctuationWithWord, parseFaqAnswer, splitInline } from '@/lib/faq-answer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { BilingualText, Language, getText } from '@/lib/translations';
 
@@ -45,7 +47,7 @@ function FAQAccordionItem({
         aria-expanded={isOpen}
       >
         <span className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors pr-4">
-          {item.question[language]}
+          {keepPunctuationWithWord(item.question[language])}
         </span>
         <span
           className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
@@ -59,17 +61,71 @@ function FAQAccordionItem({
           </svg>
         </span>
       </button>
+      {/* Grid rows animate from 0 to the real height of the answer, whatever its length.
+          A closed answer is inert: the keyboard cannot land on a link nobody can see. */}
       <div
-        className={`overflow-hidden transition-all duration-300 ${
-          isOpen ? 'max-h-96 pb-6' : 'max-h-0'
+        inert={!isOpen}
+        className={`grid transition-[grid-template-rows] duration-300 ${
+          isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
         }`}
       >
-        <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-          {item.answer[language]}
-        </p>
+        <div className="overflow-hidden">
+          <FAQAnswer text={item.answer[language]} />
+        </div>
       </div>
     </div>
   );
+}
+
+function FAQAnswer({ text }: { text: string }) {
+  return (
+    <div className="pb-6 space-y-3 text-gray-600 dark:text-gray-300 leading-relaxed">
+      {parseFaqAnswer(text).map((block, index) =>
+        block.type === 'list' ? (
+          <ul key={index} className="list-disc pl-5 space-y-1">
+            {block.items.map((listItem, itemIndex) => (
+              <li key={itemIndex}>
+                <FAQInlineText text={listItem} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p key={index}>
+            <FAQInlineText text={block.text} />
+          </p>
+        )
+      )}
+    </div>
+  );
+}
+
+const linkClassName =
+  'font-medium text-primary-600 dark:text-primary-400 underline underline-offset-2 hover:text-primary-700 dark:hover:text-primary-300';
+
+function FAQInlineText({ text }: { text: string }) {
+  return splitInline(keepPunctuationWithWord(text)).map((part, index) => {
+    if (!part.href) {
+      return part.bold ? (
+        <strong key={index} className="font-semibold text-gray-900 dark:text-white">
+          {part.text}
+        </strong>
+      ) : (
+        part.text
+      );
+    }
+    // Inside a link, bold keeps the colour of the link.
+    const label = part.bold ? <strong className="font-semibold">{part.text}</strong> : part.text;
+    // A page of the site opens in place; another site (WhatsApp) opens in a new tab.
+    return part.href.startsWith('/') ? (
+      <Link key={index} href={part.href} className={linkClassName}>
+        {label}
+      </Link>
+    ) : (
+      <a key={index} href={part.href} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+        {label}
+      </a>
+    );
+  });
 }
 
 export default function FAQSection({ items, title, subtitle }: FAQSectionProps) {

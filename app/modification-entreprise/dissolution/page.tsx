@@ -1,5 +1,8 @@
 import { Metadata } from 'next';
 import DissolutionContent from './DissolutionContent';
+import FaqJsonLd from '@/components/seo/FaqJsonLd';
+import { dissolutionFaq } from '@/lib/faq/dissolution';
+import { getRequestLanguage } from '@/lib/lang';
 import { createPageMetadata } from '@/lib/seo-utils';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +42,13 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function DissolutionPage() {
-  return <DissolutionContent />;
+export default async function DissolutionPage() {
+  const lang = await getRequestLanguage();
+
+  return (
+    <>
+      <FaqJsonLd items={dissolutionFaq} lang={lang} />
+      <DissolutionContent />
+    </>
+  );
 }

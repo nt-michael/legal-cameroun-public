@@ -1,5 +1,8 @@
 import { Metadata } from 'next';
 import SasVersSarlContent from './SasVersSarlContent';
+import FaqJsonLd from '@/components/seo/FaqJsonLd';
+import { sasVersSarlFaq } from '@/lib/faq/sas-vers-sarl';
+import { getRequestLanguage } from '@/lib/lang';
 import { createPageMetadata } from '@/lib/seo-utils';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +42,13 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function SasVersSarlPage() {
-  return <SasVersSarlContent />;
+export default async function SasVersSarlPage() {
+  const lang = await getRequestLanguage();
+
+  return (
+    <>
+      <FaqJsonLd items={sasVersSarlFaq} lang={lang} />
+      <SasVersSarlContent />
+    </>
+  );
 }

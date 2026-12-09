@@ -7,6 +7,7 @@ import GestionPricingCards from '@/components/modification/GestionPricingCards';
 import GestionDocumentsChecklist from '@/components/modification/GestionDocumentsChecklist';
 import FAQSection from '@/components/creation/FAQSection';
 import { transfertSiegeData, gestionCtaData } from '@/lib/modification-data';
+import { transfertSiegeFaq } from '@/lib/faq/transfert-siege';
 
 const pageText = {
   breadcrumbHome: { fr: 'Accueil', en: 'Home' },
@@ -54,7 +55,7 @@ const whyIcons: Record<string, React.ReactNode> = {
 
 export default function TransfertSiegeContent() {
   const { language } = useLanguage();
-  const { hero, whyTransfer, processSteps, documents, pricingTiers, faq } = transfertSiegeData;
+  const { hero, whyTransfer, processSteps, documents, pricingTiers } = transfertSiegeData;
 
   return (
     <main className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -235,7 +236,7 @@ export default function TransfertSiegeContent() {
 
       {/* FAQ */}
       <FAQSection
-        items={faq}
+        items={transfertSiegeFaq}
         title={pageText.faqTitle}
         subtitle={pageText.faqSubtitle}
       />

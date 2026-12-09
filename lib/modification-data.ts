@@ -21,11 +21,6 @@ export interface GestionStep {
   description: BilingualText;
 }
 
-export interface GestionFAQItem {
-  question: BilingualText;
-  answer: BilingualText;
-}
-
 export interface GestionDocument {
   name: BilingualText;
   description?: BilingualText;
@@ -202,25 +197,6 @@ export const hubDocuments: GestionDocument[] = [
   { name: { fr: 'Rapport commissaire', en: 'Auditor\'s report' }, description: { fr: 'Pour transformations uniquement', en: 'For conversions only' }, required: false },
 ];
 
-export const hubFAQ: GestionFAQItem[] = [
-  {
-    question: { fr: 'Combien coûte une modification de statuts ?', en: 'How much does an articles amendment cost?' },
-    answer: { fr: 'Le coût varie selon le type de modification. Nos forfaits commencent à partir de 150 000 XAF HT.', en: 'The cost varies depending on the type of amendment. Our packages start at 150,000 XAF excl. tax.' },
-  },
-  {
-    question: { fr: 'Quel est le délai pour une modification ?', en: 'What is the timeframe for an amendment?' },
-    answer: { fr: 'Le délai standard est de 3-4 semaines ; avec le forfait Premium, il est de 10 jours.', en: 'The standard timeframe is a maximum of 3-4 weeks for court registry registration. With our Premium package, processing is completed in 10 days.' },
-  },
-  {
-    question: { fr: 'Quelles sont les conditions selon la forme juridique ?', en: 'What are the conditions depending on the legal form?' },
-    answer: { fr: 'Les conditions varient : la SAS offre une grande liberté statutaire, tandis que la SARL est plus encadrée par la loi avec des majorités fixes. Nous vous guidons selon votre situation.', en: 'The conditions vary: the SAS offers great statutory freedom, while the SARL is more regulated by law with fixed majorities. We guide you based on your situation.' },
-  },
-  {
-    question: { fr: 'Puis-je modifier plusieurs éléments en même temps ?', en: 'Can I amend several elements at the same time?' },
-    answer: { fr: 'Oui, vous pouvez regrouper plusieurs modifications dans une même procédure (ex: siège + capital), ce qui optimise les coûts et délais.', en: 'Yes, you can combine several amendments in a single procedure (e.g., registered office + share capital), which optimizes costs and timelines.' },
-  },
-];
-
 export const modificationTypes: ModificationType[] = [
   {
     id: 'transfert-siege',
@@ -341,16 +317,6 @@ export const transfertSiegeData = {
       ctaHref: '/contact?service=transfert-siege&plan=premium',
     },
   ],
-  faq: [
-    {
-      question: { fr: 'Le siège peut-il être chez le dirigeant ?', en: 'Can the registered office be at the director\'s home?' },
-      answer: { fr: 'Oui, le siège peut être domicilié chez le dirigeant. Si celui-ci change d\'adresse personnelle, une mise à jour des statuts sera nécessaire.', en: 'Yes, the registered office can be domiciled at the director\'s home. If they change their personal address, an update of the articles will be necessary.' },
-    },
-    {
-      question: { fr: 'Quel délai pour un transfert de siège ?', en: 'What is the timeframe for an office transfer?' },
-      answer: { fr: 'Environ 3 à 4 semaines. Avec le forfait Premium, le traitement se fait en 10 jours.', en: 'Allow approximately 3-4 weeks for a standard transfer. With the Premium package, processing takes 10 days.' },
-    },
-  ],
 };
 
 // ============================================
@@ -414,20 +380,6 @@ export const sasVersSarlData = {
       ctaHref: '/contact?service=sas-sarl&plan=premium',
     },
   ],
-  faq: [
-    {
-      question: { fr: 'Le capital est-il modifié lors de la transformation ?', en: 'Is the share capital modified during the conversion?' },
-      answer: { fr: 'Non, le capital social reste inchangé lors de la transformation. Seule la forme juridique change.', en: 'No, the share capital remains unchanged during the conversion. Only the legal form changes.' },
-    },
-    {
-      question: { fr: 'Les contrats et créanciers sont-ils impactés ?', en: 'Are contracts and creditors affected?' },
-      answer: { fr: 'Non, la transformation n\'affecte pas les contrats en cours ni les relations avec les créanciers. La société conserve son identité juridique.', en: 'No, the conversion does not affect existing contracts or relationships with creditors. The company retains its legal identity.' },
-    },
-    {
-      question: { fr: 'Quelles sont les majorités requises ?', en: 'What majorities are required?' },
-      answer: { fr: 'La transformation nécessite généralement l\'unanimité ou une majorité qualifiée selon les statuts de la SAS.', en: 'The conversion generally requires unanimity or a qualified majority according to the SAS articles.' },
-    },
-  ],
 };
 
 // ============================================
@@ -489,20 +441,6 @@ export const sarlVersSasData = {
       highlighted: true,
       ctaText: { fr: 'Choisir Premium', en: 'Choose Premium' },
       ctaHref: '/contact?service=sarl-sas&plan=premium',
-    },
-  ],
-  faq: [
-    {
-      question: { fr: 'Quelle majorité est requise pour transformer une SARL en SAS ?', en: 'What majority is required to convert an SARL into an SAS?' },
-      answer: { fr: 'La transformation nécessite généralement l\'unanimité des associés, sauf disposition contraire dans les statuts.', en: 'The conversion generally requires the unanimity of the partners, unless the articles state otherwise.' },
-    },
-    {
-      question: { fr: 'La transformation impacte-t-elle les contrats en cours ?', en: 'Does the conversion affect existing contracts?' },
-      answer: { fr: 'Non, tous les contrats, baux et engagements restent valides. La société conserve son numéro RCCM.', en: 'No, all contracts, leases, and commitments remain valid. The company retains its RCCM number.' },
-    },
-    {
-      question: { fr: 'Pourquoi préférer la transformation à la dissolution ?', en: 'Why prefer conversion over dissolution?' },
-      answer: { fr: 'La transformation évite la création d\'une nouvelle entité, préserve l\'ancienneté et évite les formalités de dissolution/création.', en: 'Conversion avoids creating a new entity, preserves seniority, and avoids dissolution/creation formalities.' },
     },
   ],
 };
@@ -613,20 +551,6 @@ export const dissolutionData = {
       highlighted: true,
       ctaText: { fr: 'Choisir Premium', en: 'Choose Premium' },
       ctaHref: '/contact?service=dissolution&plan=premium',
-    },
-  ],
-  faq: [
-    {
-      question: { fr: 'Comment dissoudre une SASU (associé unique) ?', en: 'How to dissolve a SASU (sole shareholder)?' },
-      answer: { fr: 'L\'associé unique peut décider seul de la dissolution. La liquidation suit le même processus.', en: 'The sole shareholder can decide on dissolution alone. Liquidation follows the same process.' },
-    },
-    {
-      question: { fr: 'Que faire des dettes de la société ?', en: 'What to do with the company\'s debts?' },
-      answer: { fr: 'Toutes les dettes doivent être réglées avant la clôture de liquidation. Si l\'actif est insuffisant, une procédure collective peut être nécessaire.', en: 'All debts must be settled before closing the liquidation. If assets are insufficient, collective proceedings may be necessary.' },
-    },
-    {
-      question: { fr: 'Combien de temps dure une dissolution-liquidation ?', en: 'How long does a dissolution-liquidation take?' },
-      answer: { fr: 'La durée varie selon la complexité (actifs à vendre, dettes à régler). Comptez minimum 2-3 mois pour une liquidation simple.', en: 'The duration varies depending on complexity (assets to sell, debts to settle). Allow a minimum of 2-3 months for a simple liquidation.' },
     },
   ],
 };

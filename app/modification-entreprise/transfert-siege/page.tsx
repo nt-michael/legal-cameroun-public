@@ -1,5 +1,8 @@
 import { Metadata } from 'next';
 import TransfertSiegeContent from './TransfertSiegeContent';
+import FaqJsonLd from '@/components/seo/FaqJsonLd';
+import { transfertSiegeFaq } from '@/lib/faq/transfert-siege';
+import { getRequestLanguage } from '@/lib/lang';
 import { createPageMetadata } from '@/lib/seo-utils';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +42,13 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function TransfertSiegePage() {
-  return <TransfertSiegeContent />;
+export default async function TransfertSiegePage() {
+  const lang = await getRequestLanguage();
+
+  return (
+    <>
+      <FaqJsonLd items={transfertSiegeFaq} lang={lang} />
+      <TransfertSiegeContent />
+    </>
+  );
 }
