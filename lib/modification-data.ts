@@ -59,7 +59,7 @@ export const hubHeroData = {
   ],
   stats: [
     { value: '500+', label: { fr: 'entrepreneurs accompagnés', en: 'entrepreneurs supported' } },
-    { value: '5', label: { fr: 'ans d\'expérience', en: 'years of experience' } },
+    { value: '3', label: { fr: 'ans d\'expérience', en: 'years of experience' } },
     { value: '100%', label: { fr: 'Experts locaux', en: 'Local experts' } },
   ],
 };

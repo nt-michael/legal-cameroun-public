@@ -14,7 +14,7 @@ const ctaText = {
   address: { fr: 'Adresse', en: 'Address' },
   addressValue: { fr: 'Immeuble Elite Offices Rue Dubois de Saligny, Akwa, Douala, CM 5e Étage', en: 'Immeuble Elite Offices Rue Dubois de Saligny, Akwa, Douala, CM 5e Étage' },
   hours: { fr: 'Horaires', en: 'Hours' },
-  hoursValue: { fr: 'Lun - Ven: 8h - 18h', en: 'Mon - Fri: 8am - 6pm' },
+  hoursValue: { fr: 'Lun - Ven: 8h - 17h', en: 'Mon - Fri: 8am - 5pm' },
   phoneValue: { fr: '+237 659810228', en: '+237 659810228' },
 };
 

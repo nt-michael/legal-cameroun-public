@@ -62,8 +62,8 @@ const text = {
   sending: { fr: 'Envoi…', en: 'Sending…' },
   successTitle: { fr: 'Merci, paiement reçu pour vérification', en: 'Thank you, payment received for checking' },
   successText: {
-    fr: 'Nous vérifions votre paiement sous 2h ouvrées (du lundi au vendredi, de 9h à 19h). Vous recevez une confirmation par e-mail. Un paiement fait le soir ou le week-end est confirmé le jour ouvré suivant, avant 11h.',
-    en: 'We check your payment within 2 working hours (Monday to Friday, 9 AM to 7 PM). You will get a confirmation by email. A payment made in the evening or at the weekend is confirmed the next working day, before 11 AM.',
+    fr: 'Nous vérifions votre paiement sous 2h ouvrées (du lundi au vendredi, de 8h à 17h). Vous recevez une confirmation par e-mail. Un paiement fait le soir ou le week-end est confirmé le jour ouvré suivant, avant 11h.',
+    en: 'We check your payment within 2 working hours (Monday to Friday, 8 AM to 5 PM). You will get a confirmation by email. A payment made in the evening or at the weekend is confirmed the next working day, before 11 AM.',
   },
 } satisfies Record<string, BilingualText>;
 

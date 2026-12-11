@@ -10,8 +10,8 @@ const argumentsList = [
     icon: '28ICONE_BICHROME.svg',
     title: { fr: 'Expertise reconnue', en: 'Recognized expertise' },
     description: {
-      fr: 'Plus de 5 ans d\'expérience et une équipe d\'experts hautement qualifiés.',
-      en: 'Over 5 years of experience and a team of highly qualified experts.',
+      fr: '3 ans d\'expérience et une équipe d\'experts hautement qualifiés.',
+      en: '3 years of experience and a team of highly qualified experts.',
     },
   },
   {
@@ -34,8 +34,8 @@ const argumentsList = [
     icon: '2ICONE_BICHROME.svg',
     title: { fr: 'Du lundi au vendredi', en: 'Monday to Friday' },
     description: {
-      fr: 'Une équipe joignable de 9h à 19h, avec une réponse sous 48h.',
-      en: 'A team you can reach from 9 AM to 7 PM, with a reply within 48 hours.',
+      fr: 'Une équipe joignable de 8h à 17h, avec une réponse sous 48h.',
+      en: 'A team you can reach from 8 AM to 5 PM, with a reply within 48 hours.',
     },
   },
 ];

@@ -49,8 +49,8 @@ export const aboutHeroData = {
     en: 'We are the team that understands your business is unique — just like you.',
   } as BilingualText,
   description: {
-    fr: '+500 entrepreneurs accompagnés en 5 ans, une conviction :',
-    en: '+500 entrepreneurs supported in 5 years, one conviction:',
+    fr: '+500 entrepreneurs accompagnés en 3 ans, une conviction :',
+    en: '+500 entrepreneurs supported in 3 years, one conviction:',
   } as BilingualText,
   values: {
     fr: 'Zéro stress, rapidité, proximité et expertise locale font la différence.',
@@ -73,7 +73,7 @@ export const aboutHeroData = {
       } as BilingualText,
     },
     {
-      value: '5',
+      value: '3',
       label: {
         fr: 'ans d\'expérience',
         en: 'years of experience',
@@ -128,7 +128,7 @@ export const timelineEvents: TimelineEvent[] = [
   //   location: 'Cotonou',
   // },
   {
-    year: '2021',
+    year: '2023',
     title: {
       fr: 'Création de Legal Cameroun',
       en: 'Creation of Legal Cameroun',
@@ -252,11 +252,11 @@ export const officesData: Office[] = [
       en: 'Cameroon Headquarters',
     },
     address: {
-      fr: 'Elite Offices Building, Rue Dubois de Saligny, Akwa',
-      en: 'Elite Offices Building, Rue Dubois de Saligny, Akwa',
+      fr: 'Immeuble Elite Offices, 5e étage, Rue Dubois de Saligny, Akwa',
+      en: 'Elite Offices Building, 5th floor, Rue Dubois de Saligny, Akwa',
     },
     phone: '+237 659 810 228',
-    email: 'contact-cm@rodecconseils.com',
+    email: 'contact@legalcameroun.com',
     mapCoords: { lat: 4.0511, lng: 9.7679 },
   },
   {

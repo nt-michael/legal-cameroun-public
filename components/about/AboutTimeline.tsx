@@ -9,7 +9,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const sectionText = {
   badge: { fr: 'Notre Histoire', en: 'Our Story' },
   title: { fr: 'Une Aventure Qui Continue', en: 'An Ongoing Adventure' },
-  subtitle: { fr: 'Nous grandissons avec vous depuis 2017', en: 'Growing with you since 2017' },
+  subtitle: { fr: 'Nous grandissons avec vous depuis 2023', en: 'Growing with you since 2023' },
 };
 
 gsap.registerPlugin(ScrollTrigger);
