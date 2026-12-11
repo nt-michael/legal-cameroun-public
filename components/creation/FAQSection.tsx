@@ -102,7 +102,8 @@ function FAQAnswer({ text }: { text: string }) {
 const linkClassName =
   'font-medium text-primary-600 dark:text-primary-400 underline underline-offset-2 hover:text-primary-700 dark:hover:text-primary-300';
 
-function FAQInlineText({ text }: { text: string }) {
+// Also used by the fiches pratiques (FichePageTemplate), whose texts follow the same rules.
+export function FAQInlineText({ text }: { text: string }) {
   return splitInline(keepPunctuationWithWord(text)).map((part, index) => {
     if (!part.href) {
       return part.bold ? (

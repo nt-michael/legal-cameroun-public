@@ -1,7 +1,9 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { FichePageTemplate } from '@/components/fiches-pratiques';
+import FaqJsonLd from '@/components/seo/FaqJsonLd';
 import { getFicheBySlug } from '@/lib/fiches-pratiques-data';
+import { getRequestLanguage } from '@/lib/lang';
 import { createPageMetadata } from '@/lib/seo-utils';
 
 const fiche = getFicheBySlug('immatriculation-avec-atom');
@@ -9,58 +11,70 @@ const fiche = getFicheBySlug('immatriculation-avec-atom');
 export async function generateMetadata(): Promise<Metadata> {
   return createPageMetadata('/fiches-pratiques/immatriculation-avec-atom', {
     fr: {
-      title: 'Immatriculation Fiscale avec ATOM | Legal Cameroun',
+      title: 'ATOM DGI : immatriculation et ré-immatriculation fiscale au Cameroun | Legal Cameroun',
       description:
-        "Guide complet pour s'enregistrer et déclarer via le système ATOM de la DGI Cameroun. Disponible en PDF, PPT et version anglaise.",
+        'Obtenez ou rattachez votre NIU sur ATOM avant le 31 décembre 2026 : étapes, pièces à fournir, redevance de 1 000 FCFA et solutions aux blocages.',
       keywords: [
+        'ATOM DGI',
         'ATOM cameroun',
         'immatriculation fiscale cameroun',
-        'DGI cameroun',
-        'déclaration impôts cameroun',
-        'système électronique DGI',
+        'ré-immatriculation ATOM',
+        'NIU cameroun',
+        'Harmony DGI',
       ],
       openGraph: {
-        title: 'Immatriculation Fiscale avec ATOM',
+        title: "ATOM DGI Cameroun : l'immatriculation fiscale étape par étape",
         description:
-          'Maîtrisez le nouveau système électronique de la DGI – étape par étape.',
+          'Obtenez ou rattachez votre NIU sur ATOM avant le 31 décembre 2026 : étapes, pièces à fournir, redevance de 1 000 FCFA et solutions aux blocages.',
         type: 'article',
         siteName: 'Legal Cameroun',
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Immatriculation Fiscale avec ATOM | Legal Cameroun',
-        description: "Guide complet pour s'enregistrer et déclarer via le système ATOM de la DGI Cameroun. Disponible en PDF, PPT et version anglaise.",
+        title: 'ATOM DGI : immatriculation et ré-immatriculation fiscale au Cameroun | Legal Cameroun',
+        description:
+          'Obtenez ou rattachez votre NIU sur ATOM avant le 31 décembre 2026 : étapes, pièces à fournir, redevance de 1 000 FCFA et solutions aux blocages.',
       },
     },
     en: {
-      title: 'Registration with ATOM | Legal Cameroun',
-      description: 'Step-by-step guide to company registration using the ATOM platform in Cameroon.',
+      title: 'ATOM DGI: tax registration and re-registration in Cameroon | Legal Cameroun',
+      description:
+        'Get or link your NIU on ATOM before 31 December 2026: steps, documents to provide, the 1,000 FCFA fee and fixes for common issues.',
       keywords: [
+        'ATOM DGI',
         'ATOM cameroon',
         'tax registration cameroon',
-        'DGI cameroon',
-        'tax filing cameroon',
-        'DGI electronic system',
+        'ATOM re-registration',
+        'NIU cameroon',
+        'Harmony DGI',
       ],
       openGraph: {
-        title: 'Registration with ATOM',
-        description: 'Master the new DGI electronic system – step by step.',
+        title: 'ATOM DGI Cameroon: tax registration step by step',
+        description:
+          'Get or link your NIU on ATOM before 31 December 2026: steps, documents to provide, the 1,000 FCFA fee and fixes for common issues.',
         type: 'article',
         siteName: 'Legal Cameroun',
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Registration with ATOM | Legal Cameroun',
-        description: 'Step-by-step guide to company registration using the ATOM platform in Cameroon.',
+        title: 'ATOM DGI: tax registration and re-registration in Cameroon | Legal Cameroun',
+        description:
+          'Get or link your NIU on ATOM before 31 December 2026: steps, documents to provide, the 1,000 FCFA fee and fixes for common issues.',
       },
     },
   });
 }
 
-export default function ImmatriculationAtomPage() {
+export default async function ImmatriculationAtomPage() {
   if (!fiche) {
     notFound();
   }
+  const lang = await getRequestLanguage();
 
-  return <FichePageTemplate fiche={fiche} />;
+  return (
+    <>
+      {fiche.faq && <FaqJsonLd items={fiche.faq.items} lang={lang} />}
+      <FichePageTemplate fiche={fiche} />
+    </>
+  );
 }

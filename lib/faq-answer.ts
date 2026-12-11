@@ -55,10 +55,10 @@ export function splitInline(text: string): FaqInlinePart[] {
   return parts;
 }
 
-// French writes a space before ? ! : and ; — a non-breaking one stops the sign from dropping
-// alone onto the next line on a narrow screen.
+// French writes a space before ? ! : ; and », and after « — a non-breaking one stops the sign
+// from dropping alone onto the next line on a narrow screen.
 export function keepPunctuationWithWord(text: string): string {
-  return text.replace(/ ([?!:;])/g, ' $1');
+  return text.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
 }
 
 // The same words as on screen, without the writing marks: what search engines are given.
