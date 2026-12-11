@@ -41,8 +41,8 @@ export const contactHeroData = {
     en: 'Contact us today — response within 48h (often faster!)',
   } as BilingualText,
   trustBadge: {
-    fr: '+500 entrepreneurs nous font déjà confiance depuis 5 ans.',
-    en: '500+ entrepreneurs have trusted us for over 5 years.',
+    fr: '+500 entrepreneurs nous font déjà confiance depuis 3 ans.',
+    en: '500+ entrepreneurs have trusted us for 3 years.',
   } as BilingualText,
   quickActions: [
     {
@@ -74,14 +74,14 @@ export const contactOffices: ContactOffice[] = [
     country: { fr: 'Cameroun', en: 'Cameroon' },
     role: { fr: 'Notre Siège au Cameroun', en: 'Our Headquarters in Cameroon' },
     address: [
-      { fr: 'Elite Offices Building', en: 'Elite Offices Building' },
+      { fr: 'Immeuble Elite Offices, 5e étage', en: 'Elite Offices Building, 5th floor' },
       { fr: 'Rue Dubois de Saligny, Akwa', en: 'Rue Dubois de Saligny, Akwa' },
       { fr: 'Douala, Littoral, Cameroun', en: 'Douala, Littoral, Cameroon' },
     ],
     phone: '+237 659 810 228',
     whatsapp: '+237659810228',
-    email: 'contact-cm@rodecconseils.com',
-    hours: { fr: 'Du lundi au vendredi, 9h – 19h (WAT)', en: 'Monday to Friday, 9 AM – 7 PM (WAT)' },
+    email: 'contact@legalcameroun.com',
+    hours: { fr: 'Du lundi au vendredi, 8h – 17h (heure de Douala, UTC+1)', en: 'Monday to Friday, 8 AM – 5 PM (Douala time, UTC+1)' },
     isPrimary: true,
   },
   {

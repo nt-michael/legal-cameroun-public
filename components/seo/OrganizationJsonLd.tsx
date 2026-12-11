@@ -20,7 +20,7 @@ export default function OrganizationJsonLd({ lang }: { lang: 'fr' | 'en' }) {
     email: 'contact@legalcameroun.com',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Immeuble Elite Offices, Rue Dubois de Saligny, 5e étage',
+      streetAddress: 'Immeuble Elite Offices, Rue Dubois de Saligny, Akwa, 5e étage',
       addressLocality: 'Douala',
       addressRegion: 'Littoral',
       addressCountry: 'CM',
@@ -29,8 +29,8 @@ export default function OrganizationJsonLd({ lang }: { lang: 'fr' | 'en' }) {
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '19:00',
+      opens: '08:00',
+      closes: '17:00',
     },
     priceRange: 'FCFA',
     parentOrganization: { '@type': 'Organization', name: 'RODEC Conseils' },
