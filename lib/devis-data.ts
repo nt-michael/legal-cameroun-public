@@ -83,6 +83,8 @@ export const modificationServices: Record<string, BilingualText> = {
   'sas-sarl': { fr: 'Transformation SAS en SARL', en: 'SAS to SARL conversion' },
   'sarl-sas': { fr: 'Transformation SARL en SAS', en: 'SARL to SAS conversion' },
   dissolution: { fr: 'Dissolution', en: 'Dissolution' },
+  // Button "Demander un devis" of /fiches-pratiques/immatriculation-avec-atom
+  'immatriculation-atom': { fr: 'Immatriculation fiscale (ATOM)', en: 'Tax registration (ATOM)' },
 };
 
 export interface CompanyType {
