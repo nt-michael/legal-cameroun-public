@@ -81,6 +81,16 @@ const menuItems: MenuItem[] = [
   },
 ];
 
+// First level of "Nos Offres": the legal secretariat. Hovering it (or focusing it with the keyboard)
+// opens every offer above, which it groups, on its right.
+const secretariatOffer: MenuRubrique = {
+  name: { fr: 'Secrétariat juridique', en: 'Legal Secretariat' },
+  href: '/secretariat-juridique',
+  description: { fr: 'Actes et formalités de votre société', en: 'Your company deeds and formalities' },
+  icon: '4ICONE_BICHROME.svg',
+};
+const seeSecretariatLabel = { fr: 'Voir le secrétariat juridique', en: 'See the legal secretariat' };
+
 // The logo links home, so the bar keeps only what a visitor looks for
 const navigation: NavItem[] = [
   { name: { fr: 'Nos Offres', en: 'Our Services' }, href: '#', dropdown: 'offers' },
@@ -105,18 +115,25 @@ export default function Header() {
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
   const [isMobileResourcesOpen, setIsMobileResourcesOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<DropdownId | null>(null);
+  // Second level of "Nos Offres": the offers grouped under the legal secretariat
+  const [isSecretariatOpen, setIsSecretariatOpen] = useState(false);
+  // Set when a finger (not a mouse) presses the secretariat link while its offers are closed
+  const tapOpensSecretariatRef = useRef(false);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const { language, setLanguage, t } = useLanguage();
   const { theme, setTheme } = useTheme();
 
   const isMegaMenuOpen = openMenu === 'offers';
+  const isSecretariatShown = isMegaMenuOpen && isSecretariatOpen;
 
   const openDropdown = (id: DropdownId) => {
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
       hoverTimeoutRef.current = null;
     }
+    // A menu opened again starts at its first level
+    if (openMenu !== id) setIsSecretariatOpen(false);
     setOpenMenu(id);
   };
 
@@ -259,7 +276,8 @@ export default function Header() {
                     // A mouse has already opened it on hover, so its click keeps it open; touch and keyboard toggle it
                     onClick={(event) => {
                       if ((event.nativeEvent as PointerEvent).pointerType === 'mouse') openDropdown(dropdown);
-                      else setOpenMenu(isOpen ? null : dropdown);
+                      else if (isOpen) closeDropdown();
+                      else openDropdown(dropdown);
                     }}
                     aria-expanded={isOpen}
                     aria-controls={`menu-panel-${dropdown}`}
@@ -280,7 +298,8 @@ export default function Header() {
                   </button>
 
                   {/* Mega menu: right after its button, so Tab moves from the button into its links.
-                      A dark blue floating card like the bar; gold titles keep the colour of their service area */}
+                      A dark blue floating card like the bar; gold titles keep the colour of their service area.
+                      First level on the left (the legal secretariat), its offers on the right. */}
                   {dropdown === 'offers' && (
                     <div
                       id="menu-panel-offers"
@@ -289,7 +308,71 @@ export default function Header() {
                       }`}
                     >
                       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="rounded-b-2xl bg-navy-ink border border-white/10 border-t-secondary-400 shadow-2xl p-6 xl:p-8">
+                        <div
+                          className={`flex rounded-b-2xl bg-navy-ink border border-white/10 border-t-secondary-400 shadow-2xl ${
+                            isSecretariatShown ? 'w-full' : 'w-fit'
+                          }`}
+                        >
+                          <div className="w-72 shrink-0 p-4 xl:p-5">
+                            <Link
+                              href={secretariatOffer.href}
+                              aria-expanded={isSecretariatShown}
+                              aria-controls="menu-panel-secretariat"
+                              onPointerEnter={(event) => event.pointerType === 'mouse' && setIsSecretariatOpen(true)}
+                              onPointerDown={(event) => {
+                                tapOpensSecretariatRef.current = event.pointerType !== 'mouse' && !isSecretariatShown;
+                              }}
+                              onFocus={() => setIsSecretariatOpen(true)}
+                              onClick={(event) => {
+                                // A touch screen has no hover: the first tap shows the offers, the next one opens the page
+                                if (tapOpensSecretariatRef.current) {
+                                  tapOpensSecretariatRef.current = false;
+                                  event.preventDefault();
+                                  setIsSecretariatOpen(true);
+                                  return;
+                                }
+                                closeDropdown();
+                              }}
+                              className={`flex items-center gap-3 rounded-xl p-3 transition-colors duration-150 ${
+                                isSecretariatShown ? 'bg-white/10' : 'hover:bg-white/5'
+                              }`}
+                            >
+                              <span className="shrink-0 w-10 h-10 rounded-lg bg-white flex items-center justify-center" aria-hidden="true">
+                                <Image src={`/custom-icons/SVG/${secretariatOffer.icon}`} alt="" width={24} height={24} />
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-sm font-semibold text-white">{secretariatOffer.name[language]}</span>
+                                {secretariatOffer.description && (
+                                  <span className="block text-xs text-gray-400 leading-snug">
+                                    {secretariatOffer.description[language]}
+                                  </span>
+                                )}
+                              </span>
+                              <svg
+                                className={`w-4 h-4 shrink-0 transition-colors ${isSecretariatShown ? 'text-secondary-300' : 'text-white/50'}`}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                              >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                              </svg>
+                            </Link>
+                          </div>
+
+                          <div
+                            id="menu-panel-secretariat"
+                            className={`${isSecretariatShown ? 'block' : 'hidden'} flex-1 min-w-0 border-l border-white/10 p-6 xl:p-8`}
+                          >
+                            {/* On a touch screen the line on the left opens this panel, so the page needs its own link */}
+                            <Link
+                              href={secretariatOffer.href}
+                              onClick={closeDropdown}
+                              className="inline-flex items-center gap-1 px-2 mb-5 text-sm font-semibold text-secondary-300 hover:text-secondary-200"
+                            >
+                              {seeSecretariatLabel[language]}
+                              <span aria-hidden="true">&rarr;</span>
+                            </Link>
                           <div className="grid grid-cols-3 divide-x divide-white/10">
                             {menuItems.map((item) => (
                               <div key={item.name.fr} className="px-5 first:pl-0 last:pr-0">
@@ -327,6 +410,7 @@ export default function Header() {
                                 </div>
                               </div>
                             ))}
+                          </div>
                           </div>
                         </div>
                       </div>
@@ -411,6 +495,23 @@ export default function Header() {
                 {item.dropdown === 'offers' ? (
                   <div className="pb-2">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary-300 mb-2">{mobileOffersLabel[language]}</p>
+                    {/* No hover on a phone: the legal secretariat comes first, its offers indented under it */}
+                    <Link
+                      href={secretariatOffer.href}
+                      className="flex items-center gap-3 rounded-lg py-2 active:bg-white/5"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      <span className="shrink-0 w-9 h-9 rounded-lg bg-white flex items-center justify-center" aria-hidden="true">
+                        <Image src={`/custom-icons/SVG/${secretariatOffer.icon}`} alt="" width={22} height={22} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-white font-semibold">{secretariatOffer.name[language]}</span>
+                        {secretariatOffer.description && (
+                          <span className="block text-xs text-gray-400 leading-snug">{secretariatOffer.description[language]}</span>
+                        )}
+                      </span>
+                    </Link>
+                    <div className="ml-[1.125rem] pl-4 border-l border-white/10">
                     {menuItems.map((menuItem, idx) => (
                       <div key={menuItem.name.fr} className="border-b border-white/10">
                         <button
@@ -460,6 +561,7 @@ export default function Header() {
                         </div>
                       </div>
                     ))}
+                    </div>
                   </div>
                 ) : item.dropdown === 'resources' ? (
                   <div className="border-b border-white/10">
