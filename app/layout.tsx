@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppFAB from "@/components/common/WhatsAppFAB";
 import NewsletterModal from "@/components/common/NewsletterModal";
 import CookieConsent from "@/components/common/CookieConsent";
+import PhoneClickTracker from "@/components/common/PhoneClickTracker";
 import ScrollToTopOnNavigate from "@/components/common/ScrollToTopOnNavigate";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -70,6 +71,7 @@ export default async function RootLayout({
             <WhatsAppFAB />
             <NewsletterModal />
             <CookieConsent />
+            <PhoneClickTracker />
           </LanguageProvider>
         </ThemeProvider>
         <SpeedInsights />

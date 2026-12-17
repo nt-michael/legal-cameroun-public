@@ -161,10 +161,13 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 export default function OrangeMoneyPayment({
   payment,
   successExtra,
+  onDeclared,
 }: {
   payment: OrangeMoneyInstructions;
   /** Shown under the success message (e.g. the link to the pack files) */
   successExtra?: ReactNode;
+  /** Called once, when the server has accepted the customer's payment declaration */
+  onDeclared?: () => void;
 }) {
   const { language } = useLanguage();
   // The tel: link with # only works on Android; iPhones block it from web pages
@@ -213,6 +216,7 @@ export default function OrangeMoneyPayment({
         return;
       }
       setDone(true);
+      onDeclared?.();
     } catch {
       setError(errorText.default[language]);
     } finally {
