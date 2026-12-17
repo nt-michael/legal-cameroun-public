@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { contactSubjects, formLabels } from '@/lib/contact-data';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { ContactPrefill } from '@/lib/contact-prefill';
+import { trackEvent } from '@/lib/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -205,6 +206,8 @@ export default function ContactForm({ prefill }: { prefill?: ContactPrefill }) {
 
       if (data.success) {
         setIsSuccess(true);
+        // Only after the server accepted the message: a failed send is not counted
+        trackEvent('contact_form_submit', { form_subject: formData.subject });
         if (successRef.current) {
           gsap.fromTo(
             successRef.current,

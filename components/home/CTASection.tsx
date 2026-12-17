@@ -64,7 +64,7 @@ export default function CTASection() {
                 {ctaText.appointment[language]}
               </Link>
               <a
-                href={`tel:${ctaText.phoneValue[language]}`}
+                href={`tel:${ctaText.phoneValue[language].replace(/\s/g, '')}`}
                 className="inline-flex items-center justify-center gap-2 bg-white/10 text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/20 hover:scale-105 transition-all duration-300 border border-white/20"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

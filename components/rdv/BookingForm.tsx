@@ -7,6 +7,7 @@ import { Language } from '@/lib/translations';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import OrangeMoneyPayment, { type OrangeMoneyInstructions } from '@/components/payment/OrangeMoneyPayment';
+import { trackEvent } from '@/lib/analytics';
 
 interface BookingFormData {
   consultationType: string;
@@ -403,7 +404,11 @@ export default function BookingForm({ consultationPrice }: { consultationPrice: 
 
       <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-6 sm:p-8 lg:p-10">
         {payment ? (
-          <OrangeMoneyPayment payment={payment} />
+          // The Calendly slot is booked when the customer declares the payment: that is the confirmed appointment
+          <OrangeMoneyPayment
+            payment={payment}
+            onDeclared={() => trackEvent('appointment_booked', { appointment_type: formData.consultationType })}
+          />
         ) : (
         <>
         <div className="booking-step-content">
