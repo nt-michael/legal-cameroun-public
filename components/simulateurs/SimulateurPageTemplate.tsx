@@ -21,6 +21,8 @@ interface SimulateurPageTemplateProps {
   shortTitle: string | BilingualText;
   description: string | BilingualText;
   children: React.ReactNode;
+  /** Optional text shown under the simulator, before the help banner (e.g. the VAT guide). */
+  afterContent?: React.ReactNode;
 }
 
 export default function SimulateurPageTemplate({
@@ -28,6 +30,7 @@ export default function SimulateurPageTemplate({
   shortTitle,
   description,
   children,
+  afterContent,
 }: SimulateurPageTemplateProps) {
   const heroRef = useRef<HTMLDivElement>(null);
   const { language } = useLanguage();
@@ -116,6 +119,8 @@ export default function SimulateurPageTemplate({
           {children}
         </div>
       </section>
+
+      {afterContent}
 
       {/* Bottom CTA */}
       <section className="py-16 bg-gradient-to-r from-primary-600 to-primary-700">

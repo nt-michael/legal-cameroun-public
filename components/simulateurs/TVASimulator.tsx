@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useId } from 'react';
 import {
   TVAOperation,
   TVAResult,
   calculateTVA,
   htToTTC,
+  ttcToHT,
   formatFCFA,
   formatPercent,
   TVA_RATE_STANDARD,
@@ -35,6 +36,11 @@ const simText = {
   exportPdf: { fr: 'Exporter PDF', en: 'Export PDF' },
   shareWhatsapp: { fr: 'Partager sur WhatsApp', en: 'Share on WhatsApp' },
   disclaimer: { fr: 'Bas\u00e9 sur CGI 2026 \u2014 Non contractuel. Consultez un juriste pour vos d\u00e9clarations fiscales r\u00e9elles.', en: 'Based on CGI 2026 \u2014 Non-contractual. Consult a lawyer for your actual tax filings.' },
+  converterTitle: { fr: 'Vous avez un prix TTC\u00a0? Retrouvez le HT', en: 'Have a price including VAT? Find the amount before VAT' },
+  converterHint: { fr: 'Saisissez un prix toutes taxes comprises\u00a0: le simulateur en retire la TVA.', en: 'Enter a price including VAT: the simulator takes the VAT out.' },
+  amountTTCLabel: { fr: 'Prix TTC (FCFA)', en: 'Price incl. VAT (FCFA)' },
+  amountHTResult: { fr: 'Montant HT', en: 'Amount excl. VAT' },
+  includedVat: { fr: 'TVA comprise', en: 'VAT included' },
 };
 
 type TabType = 'ventes' | 'achats';
@@ -57,6 +63,14 @@ export default function TVASimulator() {
   const chartRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const { language } = useLanguage();
+
+  // Price including VAT to amount before VAT. The HT is rounded to the franc and the VAT is
+  // the rest, so HT + VAT always equals the price typed (500 000 TTC: 419 287 HT + 80 713 VAT).
+  const [prixTTC, setPrixTTC] = useState(0);
+  const [tauxTTC, setTauxTTC] = useState(TVA_RATE_STANDARD);
+  const converterId = useId();
+  const htFromTTC = Math.round(ttcToHT(prixTTC, tauxTTC));
+  const tvaFromTTC = prixTTC - htFromTTC;
 
   // Calculate TVA whenever inputs change
   const handleCalculate = useCallback(() => {
@@ -189,6 +203,7 @@ export default function TVASimulator() {
   };
 
   return (
+    <div className="space-y-6">
     <div className="bg-white rounded-3xl shadow-xl overflow-hidden">
       {/* Tabs */}
       <div className="flex border-b border-gray-200">
@@ -436,6 +451,65 @@ export default function TVASimulator() {
           {simText.disclaimer[language]}
         </p>
       </div>
+    </div>
+
+    {/* TTC to HT: take the VAT out of a price that already includes it */}
+    <section
+      aria-labelledby={`${converterId}-title`}
+      className="bg-white rounded-3xl shadow-xl p-6"
+    >
+      <p id={`${converterId}-title`} className="text-lg font-bold text-gray-900">
+        {simText.converterTitle[language]}
+      </p>
+      <p className="text-sm text-gray-500 mt-1 mb-4">{simText.converterHint[language]}</p>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor={`${converterId}-ttc`} className="block text-sm font-medium text-gray-700 mb-1">
+            {simText.amountTTCLabel[language]}
+          </label>
+          <input
+            id={`${converterId}-ttc`}
+            type="number"
+            value={prixTTC || ''}
+            onChange={(e) => setPrixTTC(Math.max(0, parseFloat(e.target.value) || 0))}
+            placeholder="0"
+            min="0"
+            className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+          />
+        </div>
+        <div>
+          <label htmlFor={`${converterId}-taux`} className="block text-sm font-medium text-gray-700 mb-1">
+            {simText.vatRateLabel[language]}
+          </label>
+          <select
+            id={`${converterId}-taux`}
+            value={tauxTTC}
+            onChange={(e) => setTauxTTC(parseFloat(e.target.value))}
+            className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+          >
+            {Object.entries(TVA_RATES).map(([key, { rate, label }]) => (
+              <option key={key} value={rate}>
+                {label[language]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {prixTTC > 0 && (
+        <div aria-live="polite" className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
+            <div className="text-sm text-gray-500 mb-1">{simText.amountHTResult[language]}</div>
+            <div className="text-xl font-bold text-primary-600">{formatFCFA(htFromTTC)}</div>
+          </div>
+          <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
+            <div className="text-sm text-gray-500 mb-1">{simText.includedVat[language]}</div>
+            <div className="text-xl font-bold text-secondary-700">{formatFCFA(tvaFromTTC)}</div>
+          </div>
+        </div>
+      )}
+    </section>
     </div>
   );
 }
