@@ -11,6 +11,11 @@ export interface FichePratique {
   shortTitle: BilingualText;
   description: BilingualText;
   icon: 'scale' | 'building' | 'laptop' | 'calendar';
+  /**
+   * Optional date of the last review, as YYYY-MM-DD. Shown under the title ("Mis à jour le
+   * 18 décembre 2026") and given to search engines as dateModified. Change it at each review.
+   */
+  updatedOn?: string;
   heroIntro: BilingualText;
   content: FicheContent[];
   /** Optional FAQ, shown after the content, with its FAQPage markup (see the fiche's page.tsx). */
@@ -370,6 +375,7 @@ export const fichesPratiques: FichePratique[] = [
       en: 'Detailed steps to register and file via the new DGI system. Includes PDF + PPT + English versions.',
     },
     icon: 'laptop',
+    updatedOn: '2026-12-18',
     heroIntro: {
       fr: "Depuis le 1er juillet 2026, le NIU s'obtient sur ATOM, la plateforme d'immatriculation en ligne de la Direction générale des impôts qui remplace Harmony. Votre entreprise est déjà immatriculée sur Harmony ? Vous avez jusqu'au 31 décembre 2026 pour vous ré-immatriculer sur ATOM. Avec les bons documents sous la main, la démarche va vite : ce guide vous accompagne pas à pas dans votre démarche.",
       en: "Since 1 July 2026, the NIU (tax identification number) is obtained on ATOM, the online registration platform of the Directorate General of Taxation (DGI), which replaces Harmony. Is your business already registered on Harmony? You have until 31 December 2026 to re-register on ATOM. With the right documents at hand, the procedure is quick: this guide takes you through it step by step.",
@@ -739,6 +745,67 @@ export const fichesPratiques: FichePratique[] = [
         },
       },
 
+      // Section "Se connecter à ATOM": SEO brief "Page ATOM DGI – optimisation SEO et contenu
+      // à ajouter" (Chimène, 2026-12-18), French word for word. English text: our translation.
+      // The screen labels ("Username", "Sign In"...) are the ones the brief gives; its
+      // checklist asks to check "Username" on a real ATOM account.
+      {
+        type: 'heading',
+        title: { fr: 'Se connecter à ATOM', en: 'Logging in to ATOM' },
+      },
+      {
+        type: 'paragraph',
+        text: {
+          fr: 'Une fois votre compte activé, vous vous reconnectez à ATOM pour suivre votre demande, télécharger votre attestation ou mettre à jour vos informations. Votre NIU vous servira ensuite pour toutes vos déclarations : vous pouvez déjà estimer la [TVA à reverser chaque mois](/simulateurs/tva) ou le [coût d’un salarié](/simulateurs/salaire).',
+          en: 'Once your account is activated, you log back in to ATOM to follow your request, download your certificate or update your details. You will then use your NIU for all your tax returns: you can already estimate the [VAT to pay each month](/simulateurs/tva) or the [cost of an employee](/simulateurs/salaire).',
+        },
+      },
+      {
+        type: 'steps',
+        items: [
+          {
+            fr: '**Ouvrir la page de connexion** : sur www.impots.cm, cliquez sur « e-Registration », ou saisissez directement immatriculation.dgi.cm dans votre navigateur. La page « Immatriculation Cameroon » s’affiche.',
+            en: '**Open the login page**: on www.impots.cm, click “e-Registration”, or type immatriculation.dgi.cm directly in your browser. The “Immatriculation Cameroon” page opens.',
+          },
+          {
+            fr: '**Saisir vos identifiants** : dans le champ « Username », indiquez l’adresse e-mail utilisée pour créer votre compte ; dans « Password », votre mot de passe ATOM.',
+            en: '**Enter your credentials**: in the “Username” field, enter the e-mail address you used to create your account; in “Password”, your ATOM password.',
+          },
+          {
+            fr: '**Cliquer sur « Sign In »** : votre tableau de bord s’ouvre, avec votre NIU, vos demandes en cours et le lien vers votre attestation.',
+            en: '**Click “Sign In”**: your dashboard opens, with your NIU, your pending requests and the link to your certificate.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: {
+          fr: '**Mot de passe oublié ?** Cliquez sur « Forgot password », sous le bouton de connexion, puis suivez le lien de réinitialisation que vous recevez.',
+          en: '**Forgot your password?** Click “Forgot password”, below the sign-in button, then follow the reset link you receive.',
+        },
+      },
+      {
+        type: 'paragraph',
+        text: {
+          fr: '**Pas encore de compte ?** Cliquez sur « Register » et suivez les étapes 2 et 3 de l’immatriculation décrites plus haut.',
+          en: '**No account yet?** Click “Register” and follow steps 2 and 3 of the registration described above.',
+        },
+      },
+      {
+        type: 'paragraph',
+        text: {
+          fr: '**Vos identifiants Harmony ne fonctionnent pas ?** C’est normal : ATOM et Harmony ne partagent pas les comptes. Créez un nouveau compte, puis rattachez votre ancien NIU avec « Request unmatched NIU ».',
+          en: '**Your Harmony credentials do not work?** This is normal: ATOM and Harmony do not share accounts. Create a new account, then link your former NIU with “Request unmatched NIU”.',
+        },
+      },
+      {
+        type: 'paragraph',
+        text: {
+          fr: 'L’adresse atom.dgi.cm affiche, elle, un formulaire intitulé « Connexion ». Si vos identifiants n’y sont pas acceptés, passez par immatriculation.dgi.cm : c’est cette page qui propose les liens « Register » et « Forgot password ».',
+          en: 'The address atom.dgi.cm shows a different form, titled “Connexion” (login). If your credentials are not accepted there, go through immatriculation.dgi.cm: that page offers the “Register” and “Forgot password” links.',
+        },
+      },
+
       {
         type: 'heading',
         title: { fr: 'Les blocages fréquents sur ATOM et comment les résoudre', en: 'Common issues on ATOM and how to fix them' },
@@ -822,15 +889,15 @@ export const fichesPratiques: FichePratique[] = [
       {
         type: 'paragraph',
         text: {
-          fr: "La prise en charge complète est réalisée en 72 h ouvrées après réception du dossier complet. Nos tarifs sont communiqués à l'avance, avec un devis sous 48 heures.",
-          en: 'The full service is completed within 72 business hours of receiving the complete file. Our fees are given in advance, with a quote within 48 hours.',
+          fr: "La prise en charge complète est réalisée en 72 h ouvrées après réception du dossier complet. [Nos tarifs](/tarifs) sont communiqués à l'avance, avec un devis sous 48 heures.",
+          en: 'The full service is completed within 72 business hours of receiving the complete file. [Our fees](/tarifs) are given in advance, with a quote within 48 hours.',
         },
       },
       {
         type: 'paragraph',
         text: {
-          fr: "Le cabinet réunit des juristes et des experts-comptables locaux. Après l'immatriculation, son service de secrétariat juridique prend aussi en charge vos déclarations périodiques.",
-          en: 'The firm brings together local lawyers and chartered accountants. After registration, its corporate secretarial service can also handle your periodic returns.',
+          fr: "Le cabinet réunit des juristes et des experts-comptables locaux. Après l'immatriculation, son service de [secrétariat juridique](/secretariat-juridique) prend aussi en charge vos déclarations périodiques.",
+          en: 'The firm brings together local lawyers and chartered accountants. After registration, its [corporate secretarial service](/secretariat-juridique) can also handle your periodic returns.',
         },
       },
       {

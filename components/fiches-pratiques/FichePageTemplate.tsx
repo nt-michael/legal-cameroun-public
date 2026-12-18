@@ -14,7 +14,20 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const templateText = {
   backToGuides: { fr: 'Retour aux Fiches Pratiques', en: 'Back to Practical Guides' },
   downloadableResources: { fr: 'Ressources Téléchargeables', en: 'Downloadable Resources' },
+  updatedOn: { fr: 'Mis à jour le', en: 'Updated on' },
 };
+
+// "2026-12-18" becomes "18 décembre 2026" or "18 December 2026". Written by hand rather than
+// with Intl, so that the server and the browser always print exactly the same words.
+const monthNames = {
+  fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
+
+function formatReviewDate(isoDate: string, language: 'fr' | 'en'): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return `${day} ${monthNames[language][month - 1]} ${year}`;
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -370,6 +383,14 @@ export default function FichePageTemplate({ fiche }: FichePageTemplateProps) {
           <h1 className="animate-in text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
             {keepPunctuationWithWord(fiche.title[language])}
           </h1>
+
+          {/* Date of the last review, when the fiche has one */}
+          {fiche.updatedOn && (
+            <p className="animate-in text-sm text-gray-300 mb-4">
+              {templateText.updatedOn[language]}{' '}
+              <time dateTime={fiche.updatedOn}>{formatReviewDate(fiche.updatedOn, language)}</time>
+            </p>
+          )}
 
           {/* Intro */}
           <p className="animate-in text-xl text-gray-300">
