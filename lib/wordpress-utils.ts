@@ -212,20 +212,24 @@ export function extractTableOfContents(html: string): Array<{ id: string; text: 
   return toc;
 }
 
-// Replace PDF links with inline viewer + download button
-export function processPdfLinks(html: string): string {
-  const processedUrls = new Set<string>();
+const PDF_LINK = /<a\s+([^>]*?)href=["']([^"']+\.pdf)["']([^>]*)>(.*?)<\/a>/gi;
 
-  return html.replace(
-    /<a\s+([^>]*?)href=["']([^"']+\.pdf)["']([^>]*)>(.*?)<\/a>/gi,
-    (_match, _before, url, _after, linkText) => {
-      if (processedUrls.has(url)) {
-        return ''; // Already rendered a viewer for this PDF
-      }
-      processedUrls.add(url);
+// A WordPress "File" block, or a paragraph (captured, to see if a link stands alone in it)
+const FILE_BLOCK_OR_PARAGRAPH =
+  /<div\b[^>]*\bclass=["'](?:[^"']*\s)?wp-block-file(?:\s[^"']*)?["'][^>]*>[\s\S]*?<\/div>|<p\b[^>]*>([\s\S]*?)<\/p>/gi;
 
-      const fileName = linkText || url.split('/').pop() || 'Document PDF';
-      return `
+// True when the PDF sits on one of our own hosts (or has a relative address).
+// Other sites can forbid embedding (X-Frame-Options), which leaves the viewer empty.
+function isOwnPdf(url: string): boolean {
+  const host = url.match(/^(?:https?:)?\/\/([^/?#:]+)/i);
+  if (!host) return !/^[a-z][a-z0-9+.-]*:/i.test(url);
+  return /(?:^|\.)legalcameroun\.(?:com|local)$/i.test(host[1]);
+}
+
+// Inline viewer + download button for one PDF
+function pdfViewerHtml(url: string, linkText: string): string {
+  const fileName = linkText || url.split('/').pop() || 'Document PDF';
+  return `
         <div class="pdf-viewer-container not-prose my-6 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
           <object data="${url}" type="application/pdf" width="100%" height="600" class="w-full">
             <p class="p-4 text-gray-600 dark:text-gray-400">
@@ -241,7 +245,77 @@ export function processPdfLinks(html: string): string {
             </a>
           </div>
         </div>`;
+}
+
+// The PDF link of a paragraph that holds nothing else (bold, italic and line breaks aside)
+function standalonePdfLink(paragraphInner: string): { url: string; text: string } | null {
+  if ((paragraphInner.match(/<a\b/gi) || []).length !== 1) return null;
+
+  const link = [...paragraphInner.matchAll(PDF_LINK)][0];
+  if (!link) return null;
+
+  const rest = paragraphInner
+    .replace(link[0], '')
+    .replace(/<\/?(?:strong|em|b|i|u|span|mark|br)\b[^>]*>/gi, '')
+    .replace(/&nbsp;|\s/g, '');
+
+  return rest === '' ? { url: link[2], text: link[4] } : null;
+}
+
+// Apply `transform` to the parts of the HTML that sit outside any table or list
+function mapOutsideTablesAndLists(html: string, transform: (segment: string) => string): string {
+  let result = '';
+  let depth = 0;
+  let cursor = 0;
+
+  for (const tag of html.matchAll(/<(\/?)(?:table|ul|ol)\b[^>]*>/gi)) {
+    const index = tag.index ?? 0;
+
+    if (tag[1] === '') {
+      if (depth === 0) {
+        result += transform(html.slice(cursor, index));
+        cursor = index;
+      }
+      depth++;
+    } else if (depth > 0) {
+      depth--;
+      if (depth === 0) {
+        const end = index + tag[0].length;
+        result += html.slice(cursor, end);
+        cursor = end;
+      }
     }
+  }
+
+  const tail = html.slice(cursor);
+  return result + (depth === 0 ? transform(tail) : tail);
+}
+
+// Replace PDF links with inline viewer + download button.
+// Only two kinds of link become a viewer: the WordPress "File" block, and a link
+// alone in its paragraph. Anywhere else (table, list, sentence, button) the viewer
+// has no room, so the link stays a plain link. A PDF hosted on another site also
+// stays a plain link, wherever it is.
+export function processPdfLinks(html: string): string {
+  const renderedUrls = new Set<string>(); // One viewer per PDF per article
+
+  return mapOutsideTablesAndLists(html, (segment) =>
+    segment.replace(FILE_BLOCK_OR_PARAGRAPH, (match: string, paragraphInner: string | undefined) => {
+      if (paragraphInner === undefined) {
+        // File block: its first link becomes the viewer, its "download" twin is dropped
+        return match.replace(PDF_LINK, (link, _before, url, _after, linkText) => {
+          if (!isOwnPdf(url)) return link;
+          if (renderedUrls.has(url)) return '';
+          renderedUrls.add(url);
+          return pdfViewerHtml(url, linkText);
+        });
+      }
+
+      const link = standalonePdfLink(paragraphInner);
+      if (!link || !isOwnPdf(link.url) || renderedUrls.has(link.url)) return match;
+      renderedUrls.add(link.url);
+      return pdfViewerHtml(link.url, link.text);
+    })
   );
 }
 
