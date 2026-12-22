@@ -563,34 +563,38 @@ Net Imposable = max(0, gross × 70% − PVID − 41 667)
 
 - `41 667` = annual standard deduction of 500 000 ÷ 12
 - Result is floored at 0 — cannot be negative
-- IRPP is zero for employees earning below ~157 500 FCFA/month (Net Imposable stays below 62 000)
+- No IRPP is due up to 62 000 FCFA gross/month: Net Imposable is then zero or negative, so no extra rule is needed
 
 #### Step 3 — IRPP (Progressive Monthly Brackets)
 
-Applied to **Net Imposable** (not raw gross):
+Annual scale of the tax code (CGI, art. 69) divided by 12, applied to **Net Imposable** (not raw gross):
 
-| Monthly Net Imposable (FCFA) | Marginal Rate |
-|---|---|
-| 0 — 62 000 | **0%** |
-| 62 001 — 310 000 | **10%** |
-| 310 001 — 429 000 | **15%** |
-| 429 001 — 667 000 | **25%** |
-| 667 001 + | **35%** |
+| Annual Net Imposable (FCFA) | Monthly Net Imposable (FCFA) | Marginal Rate |
+|---|---|---|
+| 0 — 2 000 000 | 0 — 166 667 | **10%** |
+| 2 000 001 — 3 000 000 | 166 667 — 250 000 | **15%** |
+| 3 000 001 — 5 000 000 | 250 000 — 416 667 | **25%** |
+| 5 000 001 + | 416 667 + | **35%** |
 
 ```
-IRPP = sum of (amount in each bracket × that bracket's rate)
+IRPP = round( sum of (amount in each bracket × that bracket's rate) )
 ```
+
+> The tax office also publishes the thresholds 62 000 / 310 000 / 429 000 / 667 000. They apply to the **gross** salary (CGI 2022, p. 768). Never use them on Net Imposable: it gives an IRPP that is far too low.
+
+Example (gross 300 000, Net Imposable = 155 733):
+- 155 733 × 10% = **15 573**
 
 Example (Net Imposable = 200 000):
-- 0–62 000 @ 0% = 0
-- 62 001–200 000 @ 10% = 138 000 × 10% = **13 800**
-- Total IRPP = **13 800**
+- 0–166 667 @ 10% = 16 667
+- 166 667–200 000 @ 15% = 5 000
+- Total IRPP = **21 667**
 
 #### Step 4 — Other Employee Taxes
 
 | Tax | Formula |
 |---|---|
-| CAC (Centimes Additionnels) | `IRPP × 10%` |
+| CAC (Centimes Additionnels) | `round(IRPP × 10%)` |
 | TDL (Taxe de Développement Local) | Annual bracket amount ÷ 12 |
 | RAV (Redevance Audio-Visuelle) | Monthly bracket amount |
 | Crédit Foncier (CFC) employee | `gross × 1%` |

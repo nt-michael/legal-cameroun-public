@@ -47,14 +47,17 @@ export const SALARY_TAX_RATES = {
 
 // ============================================
 // IRPP BRACKETS (Impôt sur le Revenu des Personnes Physiques)
-// Monthly progressive brackets (applied to monthly net imposable)
+// Annual scale of the tax code (CGI, art. 69) divided by 12, applied to the monthly net imposable.
+//
+// Do not use 62 000 / 310 000 / 429 000 / 667 000 here: the tax office also publishes those
+// thresholds, but they apply to the GROSS salary. Below 62 000 FCFA gross nothing is due, and no
+// extra rule is needed for it: the net imposable is then zero or negative.
 // ============================================
 export const IRPP_BRACKETS_MONTHLY = [
-  { min: 0,       max: 62_000,  rate: 0.00 },
-  { min: 62_000,  max: 310_000, rate: 0.10 },
-  { min: 310_000, max: 429_000, rate: 0.15 },
-  { min: 429_000, max: 667_000, rate: 0.25 },
-  { min: 667_000, max: Infinity, rate: 0.35 },
+  { min: 0,              max: 2_000_000 / 12, rate: 0.10 },
+  { min: 2_000_000 / 12, max: 3_000_000 / 12, rate: 0.15 },
+  { min: 3_000_000 / 12, max: 5_000_000 / 12, rate: 0.25 },
+  { min: 5_000_000 / 12, max: Infinity,       rate: 0.35 },
 ];
 
 // ============================================
@@ -285,10 +288,11 @@ export function calculateSalaire(brutMensuel: number): SalaireResult {
   // IRPP: Net Imposable = Gross × 70% − PVID − 41,667 (500,000 ÷ 12 standard abatement)
   const MONTHLY_ABATEMENT = 500_000 / 12; // 41,666.67
   const netImposable = Math.max(0, (brutMensuel * 0.70) - pensionSalariale - MONTHLY_ABATEMENT);
-  const monthlyIRPP = calculateIRPP(netImposable);
+  // Both taxes are rounded to the franc, as on a payslip, so the lines shown add up to the net.
+  const monthlyIRPP = Math.round(calculateIRPP(netImposable));
 
   // Centimes additionnels: 10% of IRPP
-  const centimes = monthlyIRPP * SALARY_TAX_RATES.centimes_additionnels;
+  const centimes = Math.round(monthlyIRPP * SALARY_TAX_RATES.centimes_additionnels);
 
   // TDL: Annual amount, divide by 12 for monthly
   const annualTDL = calculateTDL(brutMensuel);
